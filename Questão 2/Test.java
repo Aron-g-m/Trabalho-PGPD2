@@ -1,4 +1,3 @@
-/** Testes locais com oráculo independente (crivo). */
 public class Test {
     public static void main(String[] args) throws Exception {
         boolean[] composite = new boolean[100001];
