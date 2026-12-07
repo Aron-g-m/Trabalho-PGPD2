@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-"""Benchmark TCP local: Python 3, Java compilado em out; taskset no Linux."""
 import argparse, csv, os, platform, shutil, socket, statistics, struct, subprocess, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
