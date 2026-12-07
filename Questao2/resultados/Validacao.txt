@@ -1,7 +1,0 @@
-Validação executada em 06/12/2026
-Java: compilação de todos os fontes da Questão 2 concluída.
-java -cp out Test: OK.
-python3 benchmark.py --test: OK; ambos os modelos, contagens conhecidas e reenvio após desconexão.
-Teste adicional: 4 clientes simultâneos; N=1, 2 e 101; blocos de 17; ambos os modelos: OK.
-Benchmark: N=5.000.000, blocos de 50.000, 2 threads por cliente, 1/2/4 clientes, 3 repetições por configuração: 27 medições, todas com resultado 348513.
-Limitação: timeout sem desconexão não foi simulado separadamente; recuperação por desconexão foi testada. Falha do coordenador não é recuperável.
