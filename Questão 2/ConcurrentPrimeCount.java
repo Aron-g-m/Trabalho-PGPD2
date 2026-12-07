@@ -1,7 +1,6 @@
 import java.util.*;
 import java.util.concurrent.*;
 
-/** Continuidade de ConcurrentSquareSum: pool fixo e Future. */
 public class ConcurrentPrimeCount {
     public static long countRange(long start, long end, int threads) throws Exception {
         if (threads < 1) throw new IllegalArgumentException("threads deve ser positivo");
