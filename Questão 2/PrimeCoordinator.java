@@ -3,7 +3,6 @@ import java.net.*;
 import java.util.*;
 import java.util.concurrent.*;
 
-/** Um bloco por conexão em voo; devoluções são aceitas uma única vez. */
 public class PrimeCoordinator {
     private final long n, blockSize;
     private CountDownLatch ready;
