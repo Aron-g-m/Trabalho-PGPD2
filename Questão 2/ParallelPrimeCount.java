@@ -1,6 +1,5 @@
 import java.util.concurrent.*;
 
-/** Continuidade de ParallelSquareSum: divisão recursiva com ForkJoinPool. */
 public class ParallelPrimeCount {
     private static final long THRESHOLD = 10_000;
     static class PrimeCountTask extends RecursiveTask<Long> {
