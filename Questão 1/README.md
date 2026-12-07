@@ -3,6 +3,7 @@
 ## Teste Local
 
 > `javac *.java`
+
 > `java --enable-native-access=ALL-UNNAMED Test`
 
 É preciso adicionar --enable-native-access=ALL-UNNAMED para permitir executar a afinidade de CPU de verdade (ParallelAffinity e workers com afinidade); do contrário, o acesso nativo é bloqueado pela JVM.
