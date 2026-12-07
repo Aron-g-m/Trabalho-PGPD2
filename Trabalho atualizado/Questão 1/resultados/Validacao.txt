@@ -1,7 +1,0 @@
-Questão 1 — validação em 06/12/2026
-Compilação de todos os fontes: OK.
-Test.java: 1/2/3/4 threads e ambos os modelos; N=0,1,2,10,101,100000; intervalos de 1001 números terminando em 10^13 e Long.MAX_VALUE: OK.
-benchmark.py --test: TCP, contagens/somas conhecidas, ambos os modelos, bloco parcial e reenvio após desconexão: OK.
-Benchmark completo: N=1.000.000.000; bloco=1.000.000; 2 threads por cliente; 1/2/4 clientes; concorrente e paralelo sem afinidade, paralelo com afinidade. 27 medições verificadas por fórmula de referência (somente no teste).
-Não foi executado [1,10^13] integralmente. Não foram testadas máquinas remotas. Afinidade testada no Linux por máscara de processo.
-Questão 2: recompilada; Test.java e benchmark.py --test passaram novamente. Fontes não alterados nesta revisão.
