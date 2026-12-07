@@ -14,13 +14,18 @@
 
 ## Testando Em Multiplos Computadores
 
-1. **Iniciar o Coordenador (Windows PC 1):**
+1. **Iniciar o Coordenador:**
+   Abra o terminal na pasta compilada e execute:
+> `java DistributedSquareSum coordinator PORTA N QUANTIDADE_PARA_CADA_WORKER`
+> EX: `java DistributedSquareSum coordinator 5050 1000000000 250000000`
+
+2. **Iniciar o Worker:**
    Abra o terminal na pasta compilada e execute:
 
-   java DistributedSquareSum coordinator 5050 1000000000 500000000
+   Para executar com afinidade:
+> `java --enable-native-access=ALL-UNNAMED DistributedSquareSum worker IP_DO_COORDINATOR PORTA THREADS true`
+> EX: `java --enable-native-access=ALL-UNNAMED DistributedSquareSum worker 192.168.1.15 5050 4 true`
 
-2. **Iniciar o Worker com afinidade no Windows (Windows PC 2):**
-   Abra o terminal na pasta compilada e execute:
-
-   java --enable-native-access=ALL-UNNAMED DistributedSquareSum worker IP_DO_COORDINATOR 5050 4 true
-   
+   Para executar sem afinidade:
+> `java DistributedSquareSum worker IP_DO_COORDINATOR PORTA THREADS false`
+> EX: `java DistributedSquareSum worker 192.168.1.15 5050 4 false`
