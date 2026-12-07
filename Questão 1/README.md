@@ -26,9 +26,9 @@ EX: `java DistributedSquareSum coordinator 5050 1000000000 250000000`
    Para executar com afinidade:
 > `java --enable-native-access=ALL-UNNAMED DistributedSquareSum worker IP_DO_COORDINATOR PORTA THREADS true`
 
-EX: `java --enable-native-access=ALL-UNNAMED DistributedSquareSum worker 192.168.1.15 5050 4 true`
+EX: `java --enable-native-access=ALL-UNNAMED DistributedSquareSum worker 127.0.0.1 5050 4 true`
 
    Para executar sem afinidade:
 > `java DistributedSquareSum worker IP_DO_COORDINATOR PORTA THREADS false`
 
-EX: `java DistributedSquareSum worker 192.168.1.15 5050 4 false`
+EX: `java DistributedSquareSum worker 127.0.0.1 5050 4 false`
