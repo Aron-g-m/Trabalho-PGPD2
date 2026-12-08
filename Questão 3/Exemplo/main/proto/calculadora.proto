@@ -1,19 +1,25 @@
 syntax = "proto3";
 
-package calculadora;
-
-option java_package = "com.proto.calculadora";
 option java_multiple_files = true;
+option java_package = "com.exemplo.calculadora";
 
-message SomaRequest {
-    int32 numero1 = 1;
-    int32 numero2 = 2;
+service Calculadora {
+  rpc Calcular (OperacaoRequest) returns (OperacaoResponse);
 }
 
-message SomaResponse {
-    int32 result = 1;
+enum Operacao {
+  SOMA = 0;
+  SUBTRACAO = 1;
+  MULTIPLICACAO = 2;
+  DIVISAO = 3;
 }
 
-service CalculadoraService {
-    rpc somar(SomaRequest) returns (SomaResponse) {};
+message OperacaoRequest {
+  double a = 1;
+  double b = 2;
+  Operacao operacao = 3;
+}
+
+message OperacaoResponse {
+  double resultado = 1;
 }
