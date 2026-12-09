@@ -201,7 +201,7 @@ public class DistributedSquareSum {
     private static BigInteger sumRange(long start, long end) {
         long low = 0L;
         long high = 0L;
-
+    
         for (long i = start; i <= end; i++) {
             long sqLow = i * i;
             long sqHigh = Math.multiplyHigh(i, i);
@@ -210,8 +210,8 @@ public class DistributedSquareSum {
             low = newLow;
             high += sqHigh + carry;
         }
-
-        return BigInteger.valueOf(high).shiftLeft(64)
+    
+        return new BigInteger(Long.toUnsignedString(high)).shiftLeft(64)
                 .add(new BigInteger(Long.toUnsignedString(low)));
     }
 
