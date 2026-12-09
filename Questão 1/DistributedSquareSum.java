@@ -244,16 +244,16 @@ public class DistributedSquareSum {
             System.out.flush();
             return;
         }
-
-        ConcurrentLinkedQueue<long[]> queue = new ConcurrentLinkedQueue<>();
+    
+        BlockingQueue<long[]> queue = new LinkedBlockingQueue<>();
         for (long start = 1L; start <= n; start += blockSize) {
             queue.add(new long[]{start, Math.min(n, start + blockSize - 1)});
         }
-
+    
         AtomicReference<BigInteger> total = new AtomicReference<>(BigInteger.ZERO);
         AtomicInteger remainingBlocks = new AtomicInteger(queue.size());
         ExecutorService handlers = Executors.newCachedThreadPool();
-
+    
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             serverSocket.setSoTimeout(200);
             while (remainingBlocks.get() > 0) {
@@ -266,14 +266,14 @@ public class DistributedSquareSum {
         } finally {
             handlers.shutdownNow();
         }
-
+    
         System.out.println(total.get());
         System.out.flush();
     }
 
     private static void handleClient(
             Socket client,
-            ConcurrentLinkedQueue<long[]> queue,
+            BlockingQueue<long[]> queue,
             AtomicReference<BigInteger> total,
             AtomicInteger remainingBlocks
     ) {
@@ -283,30 +283,32 @@ public class DistributedSquareSum {
                 BufferedWriter out = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()))
         ) {
             while (remainingBlocks.get() > 0) {
-                long[] block = queue.poll();
+                long[] block = queue.poll(100, TimeUnit.MILLISECONDS);
                 if (block == null) {
-                    break;
+                    continue;
                 }
                 try {
                     out.write(block[0] + " " + block[1]);
                     out.newLine();
                     out.flush();
-
+    
                     String response = in.readLine();
                     if (response == null) {
-                        queue.add(block);
+                        queue.put(block);
                         return;
                     }
                     total.updateAndGet(cur -> cur.add(new BigInteger(response.trim())));
                     remainingBlocks.decrementAndGet();
                 } catch (IOException e) {
-                    queue.add(block);
+                    queue.put(block);
                     return;
                 }
             }
             out.write("-1 -1");
             out.newLine();
             out.flush();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         } catch (IOException ignored) {
         }
     }
