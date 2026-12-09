@@ -1,4 +1,4 @@
-> **P.S.:** Não é possível executar a versão distribuída nos computadores da faculdade.
+> **P.S.:** Não é possível executar a versão distribuída nos computadores da faculdade por conta do firewall.
 >
 > **P.P.S.:** Como a versão distribuída não pode ser executada de forma verdadeiramente distribuída nesse ambiente, o arquivo de teste precisa rodar localmente na própria máquina, o que acaba tornando a execução excessivamente lenta por não usufruir dos benefícios de um processamento verdadeiramente distribuído.
 
