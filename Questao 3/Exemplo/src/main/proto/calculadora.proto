@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.exemplo.calculadora";
+
+service Calculadora {
+  rpc Calcular (OperacaoRequest) returns (OperacaoResponse);
+}
+
+enum Operacao {
+  SOMA = 0;
+  SUBTRACAO = 1;
+  MULTIPLICACAO = 2;
+  DIVISAO = 3;
+}
+
+message OperacaoRequest {
+  double a = 1;
+  double b = 2;
+  Operacao operacao = 3;
+}
+
+message OperacaoResponse {
+  double resultado = 1;
+}
