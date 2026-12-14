@@ -1,0 +1,45 @@
+C:\Users\User\Desktop\HERE\1>javac *.java
+
+C:\Users\User\Desktop\HERE\1>java --enable-native-access=ALL-UNNAMED Test
+
+N               | Threads | Mode             | Execution Time (ms) | Valid | Speedup  | Efficiency
+-----------------------------------------------------------------------------------------------
+1000000000      | 1       | Concurrent       | 2561.49             | YES   | 1.00     | 1.00
+1000000000      | 1       | Parallel         | 3198.68             | YES   | 0.80     | 0.80
+1000000000      | 1       | ParallelAffinity | 3723.29             | YES   | 0.69     | 0.69
+1000000000      | 2       | Concurrent       | 1428.86             | YES   | 1.79     | 0.90
+1000000000      | 2       | Parallel         | 1715.77             | YES   | 1.49     | 0.75
+1000000000      | 2       | ParallelAffinity | 2660.34             | YES   | 0.96     | 0.48
+1000000000      | 3       | Concurrent       | 1483.79             | YES   | 1.73     | 0.58
+1000000000      | 3       | Parallel         | 1441.75             | YES   | 1.78     | 0.59
+1000000000      | 3       | ParallelAffinity | 1451.69             | YES   | 1.76     | 0.59
+1000000000      | 4       | Concurrent       | 1308.87             | YES   | 1.96     | 0.49
+1000000000      | 4       | Parallel         | 1331.57             | YES   | 1.92     | 0.48
+1000000000      | 4       | ParallelAffinity | 1332.80             | YES   | 1.92     | 0.48
+1000000000      | 4       | Distributed      | 4142.55             | YES   | 0.62     | 0.15
+5000000000      | 1       | Concurrent       | 15731.39            | YES   | 1.00     | 1.00
+5000000000      | 1       | Parallel         | 16052.56            | YES   | 0.98     | 0.98
+5000000000      | 1       | ParallelAffinity | 15802.59            | YES   | 1.00     | 1.00
+5000000000      | 2       | Concurrent       | 8072.23             | YES   | 1.95     | 0.97
+5000000000      | 2       | Parallel         | 8192.93             | YES   | 1.92     | 0.96
+5000000000      | 2       | ParallelAffinity | 14355.02            | YES   | 1.10     | 0.55
+5000000000      | 3       | Concurrent       | 7647.46             | YES   | 2.06     | 0.69
+5000000000      | 3       | Parallel         | 7271.23             | YES   | 2.16     | 0.72
+5000000000      | 3       | ParallelAffinity | 7296.80             | YES   | 2.16     | 0.72
+5000000000      | 4       | Concurrent       | 6639.05             | YES   | 2.37     | 0.59
+5000000000      | 4       | Parallel         | 6817.37             | YES   | 2.31     | 0.58
+5000000000      | 4       | ParallelAffinity | 6822.78             | YES   | 2.31     | 0.58
+5000000000      | 4       | Distributed      | 9663.57             | YES   | 1.63     | 0.41
+10000000000     | 1       | Concurrent       | 30764.49            | YES   | 1.00     | 1.00
+10000000000     | 1       | Parallel         | 31554.23            | YES   | 0.97     | 0.97
+10000000000     | 1       | ParallelAffinity | 32863.11            | YES   | 0.94     | 0.94
+10000000000     | 2       | Concurrent       | 16153.79            | YES   | 1.90     | 0.95
+10000000000     | 2       | Parallel         | 16412.38            | YES   | 1.87     | 0.94
+10000000000     | 2       | ParallelAffinity | 27399.05            | YES   | 1.12     | 0.56
+10000000000     | 3       | Concurrent       | 14524.60            | YES   | 2.12     | 0.71
+10000000000     | 3       | Parallel         | 14749.16            | YES   | 2.09     | 0.70
+10000000000     | 3       | ParallelAffinity | 14842.26            | YES   | 2.07     | 0.69
+10000000000     | 4       | Concurrent       | 13466.69            | YES   | 2.28     | 0.57
+10000000000     | 4       | Parallel         | 13770.00            | YES   | 2.23     | 0.56
+10000000000     | 4       | ParallelAffinity | 13805.98            | YES   | 2.23     | 0.56
+10000000000     | 4       | Distributed      | 19706.14            | YES   | 1.56     | 0.39
